@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
@@ -9,8 +11,15 @@ const PORT = 5000;
 app.use(bodyParser.json());
 
 
+const mongoUri = process.env.MONGODB_URI;
+
+if (!mongoUri) {
+  console.error("MONGODB_URI environment variable is required");
+  process.exit(1);
+}
+
 mongoose
-  .connect("mongodb+srv://sanjeevms28122:28122006MS@cluster0.kwpz8.mongodb.net/backend_ca-3")
+  .connect(mongoUri)
   .then(() => console.log("MongoDB connection successful"))
   .catch((error) => console.error("MongoDB connection failed:", error));
 
