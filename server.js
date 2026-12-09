@@ -73,7 +73,7 @@ app.post("/signup", async (req, res) => {
     const newUser = new User({ username, email, password: hashedPassword, dob });
     await newUser.save();
 
-    console.log("New user created:", newUser);
+    console.log("New user created:", { id: newUser._id, username: newUser.username, email: newUser.email });
     res.status(201).json({ message: "Signup successful", user: { username, email, dob } });
   } catch (error) {
     console.error("Error in signup:", error);
